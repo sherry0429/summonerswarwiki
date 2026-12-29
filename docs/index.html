@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>魔灵图鉴 · 国内唯一中文魔灵召唤 Wiki</title>
+  <meta name="description" content="国内唯一中文魔灵召唤 Wiki：支持图像搜索与文字搜索，提供 RTA Helper API，配套安卓 APK 正在开发中。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="魔灵图鉴 · 国内唯一中文魔灵召唤 Wiki">
+  <meta property="og:description" content="图像搜索、文字搜索、RTA Helper API 与安卓 APK，中文魔灵召唤图鉴与对局助手。">
+  <meta property="og:url" content="https://sherry0429.github.io/summonerswarwiki/">
+  <meta property="og:image" content="https://sherry0429.github.io/summonerswarwiki/assets/monster-dark.png">
+  <meta name="theme-color" content="#0c111a">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="魔灵图鉴首页">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <span class="brand-text">
+        <strong>魔灵图鉴</strong>
+        <small>SUMMONERS WAR WIKI</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#features">功能</a>
+      <a href="#rta-api">RTA Helper API</a>
+      <a href="#android">安卓 APK</a>
+      <a href="#start">开始使用</a>
+      <a class="nav-github" href="https://github.com/sherry0429/summonerswarwiki" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">国内唯一中文魔灵召唤 Wiki</p>
+        <h1>把魔灵图鉴，<br><span>装进你的每一次对局。</span></h1>
+        <p class="lede">
+          支持图像搜索与文字搜索的中文魔灵图鉴。上传一张头像或截图，快速找到魔灵、技能标签与对局数据；
+          并通过 RTA Helper API 把「点击头像 → 返回魔灵标签」接入你的助手。
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://www.poecurrency.top/swapii/" target="_blank" rel="noopener">立即体验</a>
+          <a class="button button-ghost" href="https://github.com/sherry0429/summonerswarwiki" target="_blank" rel="noopener">查看源码</a>
+        </div>
+        <ul class="hero-points">
+          <li>图像搜索</li>
+          <li>文字搜索</li>
+          <li>中文技能标签</li>
+          <li>RTA Helper API</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-label="魔灵图鉴界面预览">
+        <div class="visual-card visual-card-main">
+          <div class="visual-card-head">
+            <span class="live-dot"></span>
+            魔灵图鉴 · 图像搜索
+          </div>
+          <div class="monster-stage">
+            <figure class="monster-card monster-card-water">
+              <img src="assets/monster-water.png" alt="水属性魔灵">
+              <figcaption>水 · Bastet</figcaption>
+            </figure>
+            <figure class="monster-card monster-card-fire">
+              <img src="assets/monster-fire.png" alt="火属性魔灵">
+              <figcaption>火 · Kumar</figcaption>
+            </figure>
+            <figure class="monster-card monster-card-wind">
+              <img src="assets/monster-wind.png" alt="风属性魔灵">
+              <figcaption>风 · Ritesh</figcaption>
+            </figure>
+            <figure class="monster-card monster-card-light">
+              <img src="assets/monster-light.png" alt="光属性魔灵">
+              <figcaption>光 · Shazam</figcaption>
+            </figure>
+            <figure class="monster-card monster-card-dark">
+              <img src="assets/monster-dark.png" alt="暗属性魔灵">
+              <figcaption>暗 · Rahul</figcaption>
+            </figure>
+          </div>
+          <div class="visual-tags">
+            <span>破甲位</span>
+            <span>抢先辅助</span>
+            <span>群体免疫</span>
+            <span>体力输出手</span>
+          </div>
+        </div>
+        <div class="floating-chip floating-chip-one">截图 → 魔灵</div>
+        <div class="floating-chip floating-chip-two">中文标签</div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <p class="eyebrow">WHY THIS WIKI</p>
+        <h2>中文玩家需要的，不只是一个名字。</h2>
+        <p>把图鉴、图像识别、技能标签与对局数据放在同一处，让查找和对局准备更快。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-wide">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          </div>
+          <h3>图像搜索</h3>
+          <p>上传魔灵头像、游戏截图或 RTA 头像格，直接匹配魔灵。支持裁剪、缩放、模糊与压缩图片，并对 PvP 头像格做了专门识别。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </div>
+          <h3>文字搜索</h3>
+          <p>按中文标签、家族、魔灵名称或 ID 查找，支持别名与模糊搜索。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 9h8M8 12h8M8 15h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </div>
+          <h3>中文技能标签</h3>
+          <p>群体清除、破甲位、抢先辅助、忘却、恢复辅助等标签，帮助你快速判断魔灵定位。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </div>
+          <h3>对局数据</h3>
+          <p>Pick / Win / Ban / Lead 数据、社区符文统计与噩梦对局组合，一起查看。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 11h8M8 15h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </div>
+          <h3>单文件部署</h3>
+          <p>Go 单文件服务，数据与图标内置 SQLite，部署与备份更简单。</p>
+        </article>
+        <article class="feature-card feature-wide">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>开放 RTA Helper API</h3>
+          <p>将「点击魔灵头像，返回魔灵标签」接入自己的工具。接口返回魔灵信息、属性与技能标签，适合做 RTA 助手、安卓悬浮窗或第三方面板。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-split" id="rta-api">
+      <div class="split-copy">
+        <p class="eyebrow">RTA HELPER API</p>
+        <h2>点击头像，就能拿到魔灵标签。</h2>
+        <p>
+          RTA Helper API 基于图像搜索能力：把截图裁出的魔灵头像或头像格发给接口，返回魔灵名称、属性、
+          中文技能标签与基础数据。支持元素徽章优先匹配，减少「火属性识别成水属性」的情况。
+        </p>
+        <ul class="check-list">
+          <li>支持 JSON base64、原始图片上传</li>
+          <li>自动识别 PvP 头像格与属性徽章</li>
+          <li>返回中文标签，直接用于对局提示</li>
+          <li>需要 <code>X-Auth-Token</code> 或 <code>Authorization: Bearer</code></li>
+        </ul>
+        <div class="api-links">
+          <a class="text-link" href="https://github.com/sherry0429/summonerswarwiki/blob/main/API.md" target="_blank" rel="noopener">查看完整 API 文档 →</a>
+        </div>
+      </div>
+      <div class="code-panel" aria-label="RTA Helper API 调用示例">
+        <div class="code-panel-head">
+          <span>POST /api/search</span>
+          <span class="code-badge">image → tags</span>
+        </div>
+<pre><code>curl -X POST 'https://www.poecurrency.top/swapii/api/search' \
+  -H 'X-Auth-Token: &lt;TOKEN&gt;' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "image_base64": "data:image/png;base64,...",
+    "embed_images": "none"
+  }'</code></pre>
+        <div class="response-preview">
+          <span class="response-label">返回片段</span>
+<pre><code>{
+  "matched": true,
+  "monster": {
+    "name": "Rahul",
+    "element": "Dark",
+    "tags": [
+      { "key": "defense_break", "label": "破甲位" },
+      { "key": "speed_lead", "label": "抢先辅助" }
+    ]
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section android" id="android">
+      <div class="android-copy">
+        <p class="eyebrow">ANDROID APP · IN PROGRESS</p>
+        <h2>配套安卓 APK，正在开发中。</h2>
+        <p>
+          把同一套图鉴和 RTA Helper API 装进手机：对局中点击魔灵头像，返回中文技能标签与关键提示。
+          目前仍在开发与打磨中，完成后会通过 GitHub Releases 发布。
+        </p>
+        <div class="android-actions">
+          <span class="status-badge"><span class="status-dot"></span>开发中</span>
+          <a class="button button-ghost" href="https://github.com/sherry0429/summonerswarwiki/releases" target="_blank" rel="noopener">关注 Releases</a>
+        </div>
+      </div>
+      <div class="phone-mock" aria-hidden="true">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-top">RTA Helper</div>
+          <div class="phone-monster">
+            <img src="assets/monster-dark.png" alt="">
+          </div>
+          <div class="phone-name">Rahul</div>
+          <div class="phone-element">暗属性 · Beast Monk</div>
+          <div class="phone-tags">
+            <span>破甲位</span>
+            <span>抢先辅助</span>
+          </div>
+          <div class="phone-bar"></div>
+          <div class="phone-bar phone-bar-short"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section start" id="start">
+      <div class="section-head">
+        <p class="eyebrow">GET STARTED</p>
+        <h2>现在就可以用。</h2>
+        <p>打开网页，或在本地运行单文件服务；所有数据与图标都已打包进二进制。</p>
+      </div>
+      <div class="start-grid">
+        <a class="start-card start-card-primary" href="https://www.poecurrency.top/swapii/" target="_blank" rel="noopener">
+          <span class="start-kicker">在线网页</span>
+          <strong>立即打开魔灵图鉴</strong>
+          <span>图像搜索 · 文字搜索 · 技能标签</span>
+          <span class="start-arrow">↗</span>
+        </a>
+        <div class="start-card">
+          <span class="start-kicker">本地运行</span>
+          <strong>一条命令构建与启动</strong>
+<pre><code>./build.sh
+./bin/sw-server</code></pre>
+          <span class="start-note">默认 http://127.0.0.1:7799/</span>
+        </div>
+        <a class="start-card" href="https://github.com/sherry0429/summonerswarwiki" target="_blank" rel="noopener">
+          <span class="start-kicker">开源项目</span>
+          <strong>查看源码与文档</strong>
+          <span>Go · SQLite · 单文件部署</span>
+          <span class="start-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="assets/logo.svg" alt="" width="32" height="32">
+      <span>魔灵图鉴 · Summoners War Wiki</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.poecurrency.top/swapii/" target="_blank" rel="noopener">在线体验</a>
+      <a href="https://github.com/sherry0429/summonerswarwiki/blob/main/API.md" target="_blank" rel="noopener">API 文档</a>
+      <a href="https://github.com/sherry0429/summonerswarwiki" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="footer-note">国内唯一中文魔灵召唤 Wiki · 图像搜索 · 文字搜索 · RTA Helper API · Android APK（开发中）</p>
+  </footer>
+</body>
+</html>

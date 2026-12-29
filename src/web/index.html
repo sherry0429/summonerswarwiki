@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="sw-token" content="__ADMIN_TOKEN__">
+  <title>魔灵检索 · Summoners War</title>
+  <link rel="icon" href="static/placeholder.svg">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="魔灵检索首页">
+      <span class="brand-mark">SW</span>
+      <span class="brand-text">
+        <strong>魔灵检索</strong>
+        <small>SUMMONERS WAR LOOKUP</small>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <div class="topbar-meta" id="index-meta"></div>
+      <a class="topbar-button" href="admin" title="打开管理后台">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h8M17 7h3M4 17h3M12 17h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="14.5" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="9.5" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+        <span>管理</span>
+      </a>
+      <a class="topbar-button" id="list-button" href="list" title="打开全部魔灵列表">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="7" cy="6" r="1.2" fill="currentColor"/>
+          <circle cx="7" cy="12" r="1.2" fill="currentColor"/>
+          <circle cx="7" cy="18" r="1.2" fill="currentColor"/>
+        </svg>
+        <span>列表</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="hero">
+      <p class="kicker">名称 · ID · 图像</p>
+      <h1>找到你的魔灵</h1>
+      <p class="lede">输入魔灵名称或 ID，也可以上传图标，按图像指纹匹配。</p>
+
+      <form class="search-bar" id="search-form" autocomplete="off">
+        <div class="field">
+          <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m16 16 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <input id="query" type="text" placeholder="输入名称或 ID，或上传图片…" spellcheck="false" aria-label="魔灵名称、ID 或图片 base64">
+          <button class="icon-button" id="upload-button" type="button" title="上传图片" aria-label="上传图片">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="6.5" width="17" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              <circle cx="12" cy="12.6" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M8 6.5 9.4 4h5.2L16 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <input id="file-input" type="file" accept="image/*" hidden>
+        </div>
+        <button class="search-button" id="search-button" type="submit">
+          <span class="button-label">搜索</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <div class="upload-preview hidden" id="upload-preview">
+        <img id="upload-thumb" alt="待匹配图片">
+        <div class="upload-copy">
+          <strong id="upload-name">待匹配图片</strong>
+          <small>将使用图像指纹进行匹配</small>
+        </div>
+        <button class="ghost-button" id="clear-upload" type="button">移除</button>
+      </div>
+
+      <p class="message hidden" id="message" role="status"></p>
+    </section>
+
+    <section class="results hidden" id="results" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <span>图标、属性、Pick 数据与噩梦对局数据均来自本地数据集</span>
+    <span class="dot">·</span>
+    <span>图像匹配支持缩放、模糊、裁剪与边框</span>
+  </footer>
+
+  <script src="static/app.js"></script>
+</body>
+</html>

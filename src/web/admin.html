@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="sw-token" content="__ADMIN_TOKEN__">
+  <title>管理后台 · Summoners War</title>
+  <link rel="icon" href="static/placeholder.svg">
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/admin.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="返回魔灵检索首页">
+      <span class="brand-mark">SW</span>
+      <span class="brand-text">
+        <strong>魔灵检索</strong>
+        <small>ADMIN CONSOLE</small>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <div class="topbar-meta" id="admin-meta"></div>
+      <a class="topbar-button" href="list" title="打开魔灵列表">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>列表</span>
+      </a>
+      <a class="topbar-button" href="./" title="返回检索">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>返回检索</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <section class="admin-hero">
+      <p class="kicker">DATA STUDIO</p>
+      <h1>数据管理后台</h1>
+      <p class="lede">直接维护 SQLite 中的魔灵、标签、家族、PvP 统计、噩梦对局与图标。修改会立即生效并重建内存索引。</p>
+    </section>
+
+    <div class="admin-tabs" role="tablist" aria-label="管理后台功能">
+      <button class="admin-tab active" type="button" data-tab="monsters" role="tab" aria-selected="true">魔灵管理</button>
+      <button class="admin-tab" type="button" data-tab="tags" role="tab" aria-selected="false">标签</button>
+      <button class="admin-tab" type="button" data-tab="families" role="tab" aria-selected="false">家族</button>
+      <button class="ghost-button admin-refresh" id="admin-refresh" type="button">刷新数据</button>
+    </div>
+
+    <p class="message hidden" id="admin-notice" role="status"></p>
+
+    <section class="admin-tab-panel" id="tab-monsters" role="tabpanel">
+      <div class="admin-grid">
+        <aside class="panel browser-panel" aria-label="魔灵列表">
+          <div class="browser-head">
+            <input id="monster-search" type="search" placeholder="搜索名称或 ID" spellcheck="false" aria-label="搜索魔灵">
+            <button class="ghost-button" id="new-monster" type="button">新建</button>
+          </div>
+          <div class="monster-list" id="monster-list"></div>
+          <div class="browser-foot">
+            <button class="ghost-button" id="monster-prev" type="button">上一页</button>
+            <span id="monster-page-info" class="muted"></span>
+            <button class="ghost-button" id="monster-next" type="button">下一页</button>
+          </div>
+        </aside>
+
+        <section class="panel editor-panel" aria-label="魔灵编辑器">
+          <div class="editor-head">
+            <div>
+              <h2 id="editor-title">魔灵编辑器</h2>
+              <p class="muted" id="editor-subtitle">从左侧选择魔灵，或点击新建。</p>
+            </div>
+            <div class="editor-actions">
+              <button class="search-button" id="save-monster" type="button">创建魔灵</button>
+              <button class="ghost-button danger" id="delete-monster" type="button" disabled>删除</button>
+            </div>
+          </div>
+
+          <form id="monster-form" autocomplete="off" onsubmit="return false">
+            <section class="editor-section">
+              <h3>基础信息</h3>
+              <div class="form-grid">
+                <label class="form-row">
+                  <span>魔灵 ID</span>
+                  <input id="monster-id" type="number" min="1" inputmode="numeric" placeholder="例如 20511">
+                </label>
+                <label class="form-row">
+                  <span>名称</span>
+                  <input id="monster-name" type="text" placeholder="例如 Bastet">
+                </label>
+                <label class="form-row">
+                  <span>元素</span>
+                  <select id="monster-element"></select>
+                </label>
+                <label class="form-row">
+                  <span>家族</span>
+                  <select id="monster-family"></select>
+                </label>
+                <label class="form-row">
+                  <span>自然星级</span>
+                  <input id="monster-stars" type="number" min="1" max="6" placeholder="1–6">
+                </label>
+              </div>
+            </section>
+
+            <section class="editor-section">
+              <h3>基础属性</h3>
+              <div class="form-grid cols-3">
+                <label class="form-row"><span>体力</span><input id="monster-hp" type="number" min="0"></label>
+                <label class="form-row"><span>攻击</span><input id="monster-atk" type="number" min="0"></label>
+                <label class="form-row"><span>防御</span><input id="monster-def" type="number" min="0"></label>
+                <label class="form-row"><span>速度</span><input id="monster-spd" type="number" min="0"></label>
+                <label class="form-row"><span>暴击率</span><input id="monster-crit" type="number" min="0" max="100"></label>
+              </div>
+            </section>
+
+            <section class="editor-section">
+              <h3>队长技能</h3>
+              <div class="form-grid cols-3">
+                <label class="form-row"><span>属性</span><input id="leader-attribute" type="text" placeholder="HP / Attack Power…"></label>
+                <label class="form-row"><span>数值</span><input id="leader-amount" type="number" placeholder="例如 30"></label>
+                <label class="form-row"><span>范围</span><input id="leader-area" type="text" placeholder="General / Element…"></label>
+              </div>
+              <p class="hint">三项都留空表示没有队长技能。</p>
+            </section>
+
+            <section class="editor-section">
+              <h3>技能标签</h3>
+              <div class="tag-checks" id="monster-tags"></div>
+            </section>
+
+            <section class="editor-section">
+              <div class="section-head">
+                <h3>社区符文统计</h3>
+                <button class="ghost-button" id="add-summary" type="button">添加统计</button>
+              </div>
+              <div id="community-summaries" class="summary-rows"></div>
+              <p class="hint">同一魔灵可以有多个统计维度；标记“主记录”的那一条会用于旧版兼容视图。</p>
+            </section>
+
+            <section class="editor-section">
+              <h3>PvP 统计（当前快照）</h3>
+              <div class="form-grid cols-4">
+                <label class="form-row"><span>Pick 次数</span><input id="stat-pick-count" type="number" min="0"></label>
+                <label class="form-row"><span>Win 次数</span><input id="stat-win-count" type="number" min="0"></label>
+                <label class="form-row"><span>Ban 次数</span><input id="stat-ban-count" type="number" min="0"></label>
+                <label class="form-row"><span>Lead 次数</span><input id="stat-lead-count" type="number" min="0"></label>
+                <label class="form-row"><span>Pick 率 %</span><input id="stat-pick-rate" type="number" step="any" min="0"></label>
+                <label class="form-row"><span>Win 率 %</span><input id="stat-win-rate" type="number" step="any" min="0"></label>
+                <label class="form-row"><span>Ban 率 %</span><input id="stat-ban-rate" type="number" step="any" min="0"></label>
+                <label class="form-row"><span>Lead 率 %</span><input id="stat-lead-rate" type="number" step="any" min="0"></label>
+              </div>
+              <p class="hint">全部留空会删除该魔灵的当前 PvP 统计。</p>
+            </section>
+          </form>
+
+          <section class="editor-section" id="icon-section">
+            <h3>图标</h3>
+            <div class="icon-editor">
+              <div class="icon-preview-wrap">
+                <img id="icon-preview" alt="魔灵图标" src="static/placeholder.svg">
+              </div>
+              <div class="icon-controls">
+                <p class="muted" id="icon-meta">未上传图标</p>
+                <div class="icon-buttons">
+                  <input id="icon-file" type="file" accept="image/*">
+                  <button class="ghost-button" id="icon-upload" type="button">上传图标</button>
+                  <button class="ghost-button danger" id="icon-delete" type="button">删除图标</button>
+                </div>
+                <p class="hint">图标会写入 SQLite，并自动进入图像匹配索引。支持 PNG / JPEG / WebP / GIF / BMP / TIFF。</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="editor-section" id="nightmare-section">
+            <div class="section-head">
+              <h3>噩梦对局</h3>
+              <span class="muted" id="nightmare-count"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table nightmare-table">
+                <thead>
+                  <tr>
+                    <th>对手 1</th>
+                    <th>对手 2</th>
+                    <th>Win 率</th>
+                    <th>Win 次数</th>
+                    <th>Pick 次数</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="nightmare-list"></tbody>
+              </table>
+            </div>
+            <div class="nightmare-add">
+              <input id="nm-add-opp1" list="monster-options" inputmode="numeric" placeholder="对手 1 ID">
+              <input id="nm-add-opp2" list="monster-options" inputmode="numeric" placeholder="对手 2 ID">
+              <input id="nm-add-win-rate" type="number" step="any" min="0" max="1" placeholder="Win 率 0–1">
+              <input id="nm-add-win-total" type="number" min="0" placeholder="Win 次数">
+              <input id="nm-add-pick-total" type="number" min="0" placeholder="Pick 次数">
+              <button class="ghost-button" id="nm-add-button" type="button">添加对局</button>
+            </div>
+            <p class="hint">对手可以输入魔灵 ID，也可以从下拉建议中选择。</p>
+          </section>
+        </section>
+      </div>
+    </section>
+
+    <section class="admin-tab-panel hidden" id="tab-tags" role="tabpanel">
+      <div class="admin-grid">
+        <div class="panel">
+          <h2>标签定义</h2>
+          <p class="hint">标签 key 用于 API 筛选；label 是展示名称。</p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Key</th><th>名称</th><th>分类</th><th>使用数</th><th></th></tr>
+              </thead>
+              <tbody id="tag-list"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h2 id="tag-form-title">新增标签</h2>
+          <form id="tag-form" autocomplete="off" onsubmit="return false">
+            <div class="form-grid">
+              <label class="form-row"><span>Key</span><input id="tag-key" type="text" placeholder="例如 defense_break"></label>
+              <label class="form-row"><span>名称</span><input id="tag-label" type="text" placeholder="例如 破甲位"></label>
+              <label class="form-row"><span>分类</span><input id="tag-category" type="text" placeholder="skill"></label>
+              <label class="form-row"><span>排序</span><input id="tag-sort" type="number" placeholder="0"></label>
+              <label class="form-row wide"><span>说明</span><textarea id="tag-description" rows="3"></textarea></label>
+            </div>
+            <div class="form-actions">
+              <button class="search-button" id="tag-save" type="button">保存标签</button>
+              <button class="ghost-button" id="tag-cancel" type="button">取消编辑</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-tab-panel hidden" id="tab-families" role="tabpanel">
+      <div class="admin-grid">
+        <div class="panel">
+          <h2>家族</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>ID</th><th>名称</th><th>外部 ID</th><th>魔灵数</th><th></th></tr>
+              </thead>
+              <tbody id="family-list"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h2 id="family-form-title">新增家族</h2>
+          <form id="family-form" autocomplete="off" onsubmit="return false">
+            <div class="form-grid">
+              <label class="form-row"><span>名称</span><input id="family-name" type="text" placeholder="例如 Hellhound"></label>
+              <label class="form-row"><span>外部 ID</span><input id="family-external-id" type="number" placeholder="可选"></label>
+              <label class="form-row wide"><span>备注</span><textarea id="family-notes" rows="3"></textarea></label>
+            </div>
+            <div class="form-actions">
+              <button class="search-button" id="family-save" type="button">保存家族</button>
+              <button class="ghost-button" id="family-cancel" type="button">取消编辑</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <datalist id="monster-options"></datalist>
+  <script src="static/admin.js"></script>
+</body>
+</html>

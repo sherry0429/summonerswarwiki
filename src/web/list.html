@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="sw-token" content="__ADMIN_TOKEN__">
+  <title>魔灵列表 · Summoners War</title>
+  <link rel="icon" href="static/placeholder.svg">
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/list.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="返回魔灵检索首页">
+      <span class="brand-mark">SW</span>
+      <span class="brand-text">
+        <strong>魔灵检索</strong>
+        <small>SUMMONERS WAR LOOKUP</small>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <div class="topbar-meta" id="list-meta"></div>
+      <a class="topbar-button" href="admin" title="打开管理后台">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h8M17 7h3M4 17h3M12 17h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="14.5" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="9.5" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+        <span>管理</span>
+      </a>
+      <a class="topbar-button" href="./">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>返回检索</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="shell list-shell">
+    <section class="list-hero">
+      <p class="kicker">FULL BESTIARY</p>
+      <h1>魔灵列表</h1>
+      <p class="lede">浏览全部魔灵的头像、属性、星级与基础属性。支持筛选、排序和分页，每页 10 条。</p>
+    </section>
+
+    <section class="list-panel">
+      <div class="list-toolbar">
+        <div class="filter-group">
+          <span class="filter-label">属性</span>
+          <div class="filter-chips" id="element-filters">
+            <button class="chip active" type="button" data-filter="element" data-value="">全部</button>
+            <button class="chip" type="button" data-filter="element" data-value="water" style="--el:#54a8ff">水</button>
+            <button class="chip" type="button" data-filter="element" data-value="fire" style="--el:#ff7357">火</button>
+            <button class="chip" type="button" data-filter="element" data-value="wind" style="--el:#62d69a">风</button>
+            <button class="chip" type="button" data-filter="element" data-value="light" style="--el:#f4cd6a">光</button>
+            <button class="chip" type="button" data-filter="element" data-value="dark" style="--el:#b18cff">暗</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">星级</span>
+          <div class="filter-chips" id="star-filters">
+            <button class="chip active" type="button" data-filter="stars" data-value="">全部</button>
+            <button class="chip" type="button" data-filter="stars" data-value="3">三星</button>
+            <button class="chip" type="button" data-filter="stars" data-value="4">四星</button>
+            <button class="chip" type="button" data-filter="stars" data-value="5">五星</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">标签</span>
+          <select id="tag-filter" class="tag-select" aria-label="按标签筛选魔灵列表">
+            <option value="">全部标签</option>
+            <option value="aoe_strip">群体清除</option>
+            <option value="aoe_immunity">群体免疫</option>
+            <option value="hp_damage">体力输出手</option>
+            <option value="atk_damage">攻击输出手</option>
+            <option value="breaker">强拆输出手</option>
+            <option value="defense_break">破甲位</option>
+            <option value="offturn_support">回合外辅助</option>
+            <option value="speed_lead">抢先辅助</option>
+            <option value="control">控制辅助</option>
+            <option value="oblivion">忘却</option>
+            <option value="interrupt">打断辅助</option>
+            <option value="healer">恢复辅助</option>
+            <option value="cleanse">解除状态</option>
+          </select>
+        </div>
+
+        <div class="filter-group filter-search">
+          <span class="filter-label">名称</span>
+          <input id="name-filter" type="search" placeholder="筛选名称/家族/标签…" spellcheck="false" aria-label="按名称、家族或标签筛选魔灵列表">
+        </div>
+
+        <div class="sort-group">
+          <label class="filter-label" for="sort-field">排序</label>
+          <select id="sort-field">
+            <option value="stars">星级</option>
+            <option value="hp">体力</option>
+            <option value="defense">防御</option>
+            <option value="speed">速度</option>
+            <option value="attack">攻击</option>
+            <option value="crit">暴击</option>
+            <option value="name">名称</option>
+          </select>
+          <button class="sort-order" id="sort-order" type="button" aria-label="切换排序方向">降序</button>
+        </div>
+      </div>
+
+      <div class="list-summary" id="list-summary" role="status" aria-live="polite">正在加载魔灵列表…</div>
+
+      <div class="list-table" id="list-table" aria-busy="true">
+        <div class="list-head" id="list-head">
+          <span class="col-ident"><button class="sort-button" type="button" data-sort="name">魔灵<span class="sort-arrow"></span></button></span>
+          <span class="col-element">属性</span>
+          <span class="col-stars"><button class="sort-button" type="button" data-sort="stars">星级<span class="sort-arrow"></span></button></span>
+          <span class="col-stat"><button class="sort-button" type="button" data-sort="hp">体力<span class="sort-arrow"></span></button></span>
+          <span class="col-stat"><button class="sort-button" type="button" data-sort="defense">防御<span class="sort-arrow"></span></button></span>
+          <span class="col-stat"><button class="sort-button" type="button" data-sort="speed">速度<span class="sort-arrow"></span></button></span>
+          <span class="col-stat"><button class="sort-button" type="button" data-sort="attack">攻击<span class="sort-arrow"></span></button></span>
+          <span class="col-stat"><button class="sort-button" type="button" data-sort="crit">暴击<span class="sort-arrow"></span></button></span>
+        </div>
+        <div class="list-rows" id="monster-rows"></div>
+      </div>
+
+      <div class="list-empty hidden" id="list-empty">
+        <strong>没有符合筛选条件的魔灵</strong>
+        <span>试试切换属性、星级，或清空名称筛选。</span>
+      </div>
+
+      <div class="list-error hidden" id="list-error" role="alert"></div>
+
+      <div class="pagination hidden" id="pagination">
+        <button class="page-button" id="prev-page" type="button">上一页</button>
+        <span class="page-status">
+          第 <input id="page-input" type="number" min="1" value="1" aria-label="当前页码"> / <span id="page-total">1</span> 页
+        </span>
+        <button class="page-button" id="next-page" type="button">下一页</button>
+        <button class="page-button jump-button" id="jump-page" type="button">跳转</button>
+        <span class="page-total" id="page-count">共 0 条</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>基础属性来自本地数据集，按基础星级展示</span>
+    <span class="dot">·</span>
+    <span>点击任意魔灵可直接查看详情</span>
+  </footer>
+
+  <script src="static/list.js"></script>
+</body>
+</html>
