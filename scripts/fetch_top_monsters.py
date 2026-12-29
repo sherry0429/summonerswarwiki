@@ -18,12 +18,12 @@ swlens.io - get_top_monsters_by_stat 请求复现脚本
     __args=%7B%22p_sort_by%22%3A%22pick_count%22%2C%22p_limit%22%3A1000%2C%22p_min_picks%22%3A1%2C%22p_min_level%22%3Anull%2C%22p_period%22%3A%22s39%22%7D
 
 用法:
-    python3 fetch_top_monsters.py                      # s39 默认参数，打印前 10 条 + 保存 JSON
-    python3 fetch_top_monsters.py --period s38 --limit 2000 --min-picks 0
-    python3 fetch_top_monsters.py --sort-by pick_rate
-    python3 fetch_top_monsters.py --cookie 'a=b; c=d'  # 用浏览器里复制的 cookie
-    python3 fetch_top_monsters.py --decode-only        # 只打印参数，不发请求
-    python3 fetch_top_monsters.py --url                # 只打印完整 URL
+    python3 scripts/fetch_top_monsters.py                      # s39 默认参数，打印前 10 条 + 保存 JSON
+    python3 scripts/fetch_top_monsters.py --period s38 --limit 2000 --min-picks 0
+    python3 scripts/fetch_top_monsters.py --sort-by pick_rate
+    python3 scripts/fetch_top_monsters.py --cookie 'a=b; c=d'  # 用浏览器里复制的 cookie
+    python3 scripts/fetch_top_monsters.py --decode-only        # 只打印参数，不发请求
+    python3 scripts/fetch_top_monsters.py --url                # 只打印完整 URL
 
 说明:
     接口前面有 Vercel 机器人防护（403 deny / 429 challenge）。只带 cookie 的
@@ -40,7 +40,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "bak" if (ROOT / "bak").is_dir() else ROOT
 
 BASE_URL = "https://www.swlens.io"

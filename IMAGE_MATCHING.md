@@ -1,6 +1,6 @@
 # 图片搜索实现与误识别控制
 
-本文说明图片搜索的完整流程，以及如何避免把非目标图片误识别成魔灵图标。当前实现位于 Go 的 [src/internal/imgutil/fingerprint.go](src/internal/imgutil/fingerprint.go)、[src/internal/matcher/matcher.go](src/internal/matcher/matcher.go) 和 [src/internal/store/search.go](src/internal/store/search.go)；旧版 Python 实现 [matcher.py](matcher.py) 保留作参考和回归对照。
+本文说明图片搜索的完整流程，以及如何避免把非目标图片误识别成魔灵图标。当前实现位于 Go 的 [src/internal/imgutil/fingerprint.go](src/internal/imgutil/fingerprint.go)、[src/internal/matcher/matcher.go](src/internal/matcher/matcher.go) 和 [src/internal/store/search.go](src/internal/store/search.go)。
 
 图标资源当前存储在 SQLite 的 `monster_assets` 表（BLOB、MIME、尺寸、SHA-256 等），由 Go 服务在启动或图标更新后加载为内存索引；`bak/images/` 是迁移前的归档。界面展示的 `icon` 资产统一使用觉醒后头像；基础形态另存一份觉醒前 `match` 资产，仅用于识别玩家上传的觉醒前图标。管理后台上传/替换图标时会更新资产表并重建索引；运行时不再需要独立的 `images/` 目录。
 
@@ -265,7 +265,7 @@ else 视为非目标图片
 
 ## 7. 精度数据
 
-`tools/eval_matcher.py` 在 2016 张图标上随机抽样 250 张，做多种退化后测试 Top-1 / Top-5：
+历史评测在 2016 张图标上随机抽样 250 张，做多种退化后测试 Top-1 / Top-5：
 
 | 变换 | Top-1 | Top-5 |
 |---|---:|---:|
@@ -301,7 +301,7 @@ Top-1 未命中的情况主要来自数据集中原本就完全相同的图标�
 
 ## 9. 阈值调优
 
-关键阈值在 `src/internal/imgutil/fingerprint.go` 顶部（旧版 Python 见 `matcher.py`）：
+关键阈值在 `src/internal/imgutil/fingerprint.go` 顶部：
 
 ```go
 const (
@@ -344,9 +344,3 @@ const (
 | [src/internal/store/store.go](src/internal/store/store.go) | 图标扫描、动态重建 |
 | [src/internal/server/server.go](src/internal/server/server.go) | HTTP 路由与请求解析 |
 | [main_test.go](src/main_test.go)、[src/internal/matcher/matcher_test.go](src/internal/matcher/matcher_test.go)、[src/internal/store/store_test.go](src/internal/store/store_test.go) | Go 接口、匹配、资产与管理后台测试 |
-| [matcher.py](matcher.py)、[data_store.py](data_store.py)、[server.py](server.py) | 旧版 Python 实现（保留参考） |
-| [tests/test_matcher.py](tests/test_matcher.py) | 缩放/模糊/裁剪/边框/非魔灵测试 |
-| [tests/test_tile_match.py](tests/test_tile_match.py) | 真实 PvP 头像格回归测试（9 张，含 manifest） |
-| [tests/test_api.py](tests/test_api.py) | API 图片搜索、非魔灵拒绝、base64、噩梦字段 |
-| [tools/eval_matcher.py](tools/eval_matcher.py) | 干净图标的退化精度评测 |
-| [tools/eval_tiles.py](tools/eval_tiles.py) | 真实 PvP 头像格评测（旧/新校验对比） |

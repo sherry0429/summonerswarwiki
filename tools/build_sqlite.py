@@ -4,8 +4,7 @@
 The JSON files under ``bak/`` are an archive/source snapshot.  At runtime the
 Go server uses SQLite as the source of truth and the admin UI performs CRUD.
 This script is used to bootstrap or reset the database from the archive; it
-also creates read-only compatibility views so the legacy Python server and
-tests keep working against the normalized schema.
+does not create legacy compatibility views.
 
 Run after rotating/archiving source data:
     python3 tools/build_sqlite.py
@@ -445,49 +444,6 @@ CREATE TABLE IF NOT EXISTS t_users (
 );
 """
 
-VIEW_SQL = """
-CREATE VIEW monsters AS
-SELECT p.id,
-       p.name,
-       e.name AS element,
-       f.name AS family_name,
-       f.external_id AS family_id,
-       p.natural_stars,
-       (SELECT a.source_filename FROM monster_assets a
-         WHERE a.monster_id = p.id AND a.role = 'icon' AND a.is_primary = 1
-         LIMIT 1) AS image_filename,
-       p.base_hp, p.base_attack, p.base_defense, p.base_speed, p.crit_rate,
-       ls.attribute AS leader_skill_attribute,
-       ls.amount AS leader_skill_amount,
-       ls.area AS leader_skill_area,
-       cs.top_rune_set AS community_rune_set,
-       cs.total_builds_analyzed AS community_builds
-FROM monster_profiles p
-JOIN elements e ON e.id = p.element_id
-LEFT JOIN families f ON f.id = p.family_id
-LEFT JOIN leader_skills ls ON ls.id = p.leader_skill_id
-LEFT JOIN monster_community_summaries cs ON cs.id = (
-    SELECT id FROM monster_community_summaries
-    WHERE monster_id = p.id AND is_primary = 1 LIMIT 1
-);
-
-CREATE VIEW monster_stats AS
-SELECT ms.monster_id, ms.pick_count, ms.win_count, ms.ban_count, ms.lead_count,
-       ms.pick_rate, ms.win_rate, ms.ban_rate, ms.lead_rate
-FROM monster_stat_rows ms
-JOIN data_snapshots ds ON ds.id = ms.snapshot_id AND ds.is_current = 1;
-
-CREATE VIEW monster_tags AS
-SELECT monster_id, tag_key AS tag FROM monster_tag_links;
-
-CREATE VIEW nightmare_picks AS
-SELECT nm.id, nm.monster_id, nm.opponent1_monster_id, nm.opponent2_monster_id,
-       nm.win_rate, nm.win_total, nm.pick_total
-FROM nightmare_matchups nm
-JOIN data_snapshots ds ON ds.id = nm.snapshot_id AND ds.is_current = 1;
-"""
-
-
 def ensure_admin_user(conn, token_arg, expires):
     row = conn.execute(
         "SELECT id, token FROM t_users WHERE username = 'admin' ORDER BY id LIMIT 1"
@@ -872,10 +828,6 @@ def build_database(db_path, token=None, expires="2099-12-31T23:59:59+00:00"):
         )
 
         token = ensure_admin_user(conn, token, expires)
-        for statement in VIEW_SQL.split(";"):
-            statement = statement.strip()
-            if statement:
-                conn.execute(statement)
         conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
         violations = conn.execute("PRAGMA foreign_key_check").fetchall()

@@ -648,7 +648,7 @@ curl -s -X POST -H "X-Auth-Token: $TOKEN" 'http://127.0.0.1:7799/api/reload'
 
 ---
 
-## 9. Python 3.6 调用示例
+## 9. Python 调用示例
 
 ```python
 import base64

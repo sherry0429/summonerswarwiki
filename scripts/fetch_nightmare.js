@@ -19,9 +19,9 @@
  *   Chrome 用 --remote-debugging-port=9222 启动，并在该窗口登录 swlens。
  *
  * 用法：
- *   node fetch_nightmare.js                    # 两个阶段都跑
- *   node fetch_nightmare.js --only nightmare   # 只跑对局数据
- *   node fetch_nightmare.js --only images      # 只跑图片
+ *   node scripts/fetch_nightmare.js                    # 两个阶段都跑
+ *   node scripts/fetch_nightmare.js --only nightmare   # 只跑对局数据
+ *   node scripts/fetch_nightmare.js --only images      # 只跑图片
  *
  * 参数见下方 DEFAULTS / parseArgs。运行时会持续输出进度条、
  * 当前 id、平均耗时和剩余时间估算。
@@ -32,12 +32,14 @@
 const fs = require('fs');
 const path = require('path');
 const { WebSocket } = require(resolveWs());
+const ROOT = path.join(__dirname, '..');
 
 // ws 是唯一的第三方依赖（CDP 用 websocket）。依次尝试：本地 node_modules、脚本目录、/tmp/swlens_ws
 function resolveWs() {
   const candidates = [
     'ws',
     path.join(__dirname, 'node_modules', 'ws'),
+    path.join(__dirname, '..', 'node_modules', 'ws'),
     '/tmp/swlens_ws/node_modules/ws',
   ];
   for (const c of candidates) {
@@ -51,10 +53,10 @@ const ORIGIN = 'https://www.swlens.io';
 
 const DEFAULTS = {
   only: 'all',                                  // all | nightmare | images
-  input: path.join(__dirname, 'bak', 'get_top_monsters_by_stat.json'),
-  monsters: path.join(__dirname, 'bak', 'monsters.json'),
-  nightmareDir: path.join(__dirname, 'bak', 'nightmare'),
-  imagesDir: path.join(__dirname, 'bak', 'images'),
+  input: path.join(ROOT, 'bak', 'get_top_monsters_by_stat.json'),
+  monsters: path.join(ROOT, 'bak', 'monsters.json'),
+  nightmareDir: path.join(ROOT, 'bak', 'nightmare'),
+  imagesDir: path.join(ROOT, 'bak', 'images'),
   imagePathPrefix: '/game-icons/monsters/',      // 图标 URL 前缀
   period: 's39',
   limit: 20,
@@ -565,7 +567,7 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
 
   if (opts.help) {
-    console.log('用法: node fetch_nightmare.js [--only all|nightmare|images] [选项]');
+    console.log('用法: node scripts/fetch_nightmare.js [--only all|nightmare|images] [选项]');
     console.log('  --only <all|nightmare|images>  跑哪个阶段（默认 all）');
     console.log('  --input <file>                 monster_id 来源，默认 get_top_monsters_by_stat.json');
     console.log('  --monsters <file>              图片来源，默认 monsters.json');
