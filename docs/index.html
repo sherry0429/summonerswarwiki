@@ -136,7 +136,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 11h8M8 15h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           </div>
           <h3>单文件部署</h3>
-          <p>Go 单文件服务，数据与图标内置 SQLite，部署与备份更简单。</p>
+          <p>Go 单文件服务；发布版二进制内置 SQLite 数据与图标，部署与备份更简单。</p>
         </article>
         <article class="feature-card feature-wide">
           <div class="feature-icon">
@@ -186,8 +186,8 @@
     "name": "Rahul",
     "element": "Dark",
     "tags": [
-      { "key": "defense_break", "label": "破甲位" },
-      { "key": "speed_lead", "label": "抢先辅助" }
+      { "key": "aoe_strip", "label": "群体清除" },
+      { "key": "hp_damage", "label": "体力输出手" }
     ]
   }
 }</code></pre>
@@ -231,7 +231,7 @@
       <div class="section-head">
         <p class="eyebrow">GET STARTED</p>
         <h2>现在就可以用。</h2>
-        <p>打开网页，或在本地运行单文件服务；所有数据与图标都已打包进二进制。</p>
+        <p>在线网页可以直接打开。仓库只开源代码，不包含 JSON 数据与数据库资产；发布版二进制另行打包数据与图标。</p>
       </div>
       <div class="start-grid">
         <a class="start-card start-card-primary" href="https://www.poecurrency.top/swapii/" target="_blank" rel="noopener">
@@ -242,7 +242,8 @@
         </a>
         <div class="start-card">
           <span class="start-kicker">本地运行</span>
-          <strong>一条命令构建与启动</strong>
+          <strong>自备数据后构建启动</strong>
+          <span>仓库仅含代码，请先准备 bak/ 数据与 src/db/summonerswar.db</span>
 <pre><code>./build.sh
 ./bin/sw-server</code></pre>
           <span class="start-note">默认 http://127.0.0.1:7799/</span>
