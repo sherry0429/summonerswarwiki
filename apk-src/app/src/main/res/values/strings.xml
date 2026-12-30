@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">魔灵识图</string>
+    <string name="main_title">魔灵识图</string>
+    <string name="main_subtitle">点悬浮球进入取点状态，再点目标魔灵卡片，标签会显示在卡片上方。</string>
+
+    <string name="section_permissions">权限与配置</string>
+    <string name="perm_overlay_title">悬浮窗</string>
+    <string name="perm_overlay_desc">用于显示悬浮球和标签</string>
+    <string name="perm_notification_title">通知</string>
+    <string name="perm_notification_desc">Android 13+ 需要，用于显示前台服务通知</string>
+    <string name="perm_battery_title">电池优化</string>
+    <string name="perm_battery_desc">建议忽略电池优化，避免悬浮球被系统回收</string>
+    <string name="perm_token_title">API 配置</string>
+    <string name="perm_token_desc">服务地址与访问 Token 在设置页填写；Token 需要手动输入</string>
+    <string name="status_granted">已授权</string>
+    <string name="status_not_granted">未授权</string>
+    <string name="status_ignoring_battery">已忽略电池优化</string>
+    <string name="status_battery_not_ignored">未忽略</string>
+    <string name="status_token_ready">已配置</string>
+    <string name="status_token_missing">未填写</string>
+    <string name="status_not_needed">无需授权</string>
+    <string name="action_grant">去授权</string>
+    <string name="action_permission_settings">权限设置</string>
+    <string name="action_ignore_battery">去设置</string>
+    <string name="action_configure">去设置</string>
+    <string name="action_open_notification_settings">通知设置</string>
+    <string name="section_service">悬浮球</string>
+    <string name="service_hint">操作：点球 → 点目标卡片。取点时的点击不会传给游戏。每次启动悬浮球都需要重新同意屏幕捕获。</string>
+    <string name="service_running">运行中</string>
+    <string name="service_stopped">未运行</string>
+    <string name="action_start">启动悬浮球</string>
+    <string name="action_stop">停止悬浮球</string>
+    <string name="action_settings">设置</string>
+    <string name="footer_hint">标签默认显示 10 秒，可在设置中修改。识别只上传裁剪后的卡片图片。</string>
+
+    <string name="settings_title">设置</string>
+    <string name="settings_url_label">服务地址</string>
+    <string name="settings_url_helper">例如 https://www.poecurrency.top/swapii</string>
+    <string name="settings_token_label">访问 Token</string>
+    <string name="settings_token_helper">来自服务启动日志或 t_users 表；保存后加密存储，页面内明文显示</string>
+    <string name="settings_duration_label">标签显示时长（秒）</string>
+    <string name="settings_duration_helper">范围 1–60 秒，默认 10 秒</string>
+    <string name="settings_debug_label">调试模式</string>
+    <string name="settings_debug_helper">保存取图截图和识别框到 APP 外部文件目录</string>
+    <string name="settings_test">测试连接</string>
+    <string name="settings_save">保存</string>
+    <string name="settings_back">返回</string>
+    <string name="settings_url_invalid">服务地址无效，请输入 http:// 或 https:// 开头的地址</string>
+    <string name="settings_token_missing">请填写访问 Token</string>
+    <string name="settings_duration_invalid">显示时长需为 1–60 的整数</string>
+    <string name="settings_saved">已保存</string>
+    <string name="settings_testing">正在测试连接…</string>
+    <string name="settings_test_ok">连接成功</string>
+    <string name="settings_test_failed">连接失败：%1$s</string>
+
+    <string name="notification_channel_name">悬浮识图</string>
+    <string name="notification_channel_desc">悬浮球与屏幕捕获的前台服务通知</string>
+    <string name="notification_title">魔灵识图悬浮球运行中</string>
+    <string name="notification_text">点悬浮球，再点目标卡片识别标签</string>
+    <string name="notification_stop">停止</string>
+
+    <string name="toast_need_overlay">请先授予悬浮窗权限</string>
+    <string name="toast_need_notification">请先授予通知权限</string>
+    <string name="toast_need_token">请先在设置中填写 Token</string>
+    <string name="toast_projection_cancelled">未授予屏幕捕获权限</string>
+    <string name="toast_projection_failed">屏幕捕获启动失败</string>
+    <string name="toast_projection_stopped">屏幕捕获已停止，悬浮球已关闭</string>
+
+    <string name="overlay_hint">点击屏幕上的目标魔灵卡片</string>
+    <string name="overlay_loading">识别中…</string>
+    <string name="overlay_unrecognized">未识别到魔灵</string>
+    <string name="overlay_no_tags">暂无标签</string>
+    <string name="overlay_capture_failed">截图失败</string>
+    <string name="overlay_error_token">Token 无效或已过期</string>
+    <string name="overlay_error_network">网络错误，请重试</string>
+    <string name="overlay_error_server">服务暂时不可用</string>
+    <string name="overlay_error_image">图片处理失败，请重试</string>
+    <string name="overlay_error_generic">识别失败，请重试</string>
+</resources>

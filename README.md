@@ -118,4 +118,5 @@ curl -sS -X POST "$BASE_URL/api/search" \
 - [API.md](API.md)：完整接口、字段、错误码与管理后台接口
 - [IMAGE_MATCHING.md](IMAGE_MATCHING.md)：图像搜索与误识别控制说明
 - [SCHEMA.md](SCHEMA.md)：数据库结构与扩展设计
+- [apk-src/README.md](apk-src/README.md)：Android 悬浮识图 APK 的安装、授权与构建说明
 - [docs/](docs/)：GitHub Pages 宣传站点

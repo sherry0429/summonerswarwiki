@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black_bg">#FF090909</color>
+    <color name="background">#FF090909</color>
+    <color name="panel">#FF141414</color>
+    <color name="panel_stroke">#FF2B2B2B</color>
+    <color name="orange">#FFFF8A00</color>
+    <color name="orange_soft">#33FF8A00</color>
+    <color name="text_primary">#FFF5F5F5</color>
+    <color name="text_secondary">#FFB8B8B8</color>
+    <color name="success">#FF65D46E</color>
+    <color name="error">#FFFF6B5F</color>
+</resources>

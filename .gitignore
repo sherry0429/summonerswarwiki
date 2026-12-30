@@ -9,3 +9,7 @@ bin/
 *.db-wal
 *.db-shm
 *.db-journal
+
+# Android APK build outputs (artifacts live in dist/ but are not committed)
+dist/*.apk
+dist/*.sha256
