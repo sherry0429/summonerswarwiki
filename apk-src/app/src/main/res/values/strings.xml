@@ -38,7 +38,8 @@
     <string name="settings_url_label">服务地址</string>
     <string name="settings_url_helper">例如 https://summonerswarwiki.top:8443/swapii</string>
     <string name="settings_token_label">访问 Token</string>
-    <string name="settings_token_helper">来自服务启动日志或 t_users 表；保存后加密存储，页面内明文显示</string>
+    <string name="settings_token_helper">来自服务启动日志或 t_users 表；保存后加密存储且不再显示</string>
+    <string name="settings_token_helper_saved">已加密保存；留空表示保持不变</string>
     <string name="settings_duration_label">标签显示时长（秒）</string>
     <string name="settings_duration_helper">范围 1–60 秒，默认 10 秒</string>
     <string name="settings_debug_label">调试模式</string>
@@ -48,6 +49,7 @@
     <string name="settings_back">返回</string>
     <string name="settings_url_invalid">服务地址无效，请输入 http:// 或 https:// 开头的地址</string>
     <string name="settings_token_missing">请填写访问 Token</string>
+    <string name="settings_token_save_failed">Token 加密保存失败，请重试</string>
     <string name="settings_duration_invalid">显示时长需为 1–60 的整数</string>
     <string name="settings_saved">已保存</string>
     <string name="settings_testing">正在测试连接…</string>

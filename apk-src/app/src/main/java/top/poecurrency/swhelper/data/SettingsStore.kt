@@ -2,35 +2,16 @@ package top.poecurrency.swhelper.data
 
 import android.content.Context
 import android.content.SharedPreferences
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
 
 /**
  * App-wide settings. Non-sensitive values live in normal preferences; the API token is
- * encrypted with an Android Keystore-backed key. If the keystore is unavailable we fall back
- * to normal preferences instead of crashing.
+ * stored separately as Android Keystore-backed ciphertext and never written in plaintext.
  */
 class SettingsStore(context: Context) {
     private val appContext = context.applicationContext
     private val prefs: SharedPreferences =
         appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-
-    private val securePrefs: SharedPreferences by lazy {
-        try {
-            val masterKey = MasterKey.Builder(appContext)
-                .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-                .build()
-            EncryptedSharedPreferences.create(
-                appContext,
-                SECURE_PREFS_NAME,
-                masterKey,
-                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
-            )
-        } catch (e: Exception) {
-            appContext.getSharedPreferences(SECURE_PREFS_FALLBACK, Context.MODE_PRIVATE)
-        }
-    }
+    private val tokenStore = TokenStore(appContext)
 
     var baseUrl: String
         get() = prefs.getString(KEY_BASE_URL, SettingsValidation.DEFAULT_BASE_URL)
@@ -63,11 +44,10 @@ class SettingsStore(context: Context) {
             prefs.edit().putBoolean(KEY_DEBUG, value).apply()
         }
 
-    var token: String
-        get() = securePrefs.getString(KEY_TOKEN, "")?.trim() ?: ""
-        set(value) {
-            securePrefs.edit().putString(KEY_TOKEN, value.trim()).apply()
-        }
+    val token: String
+        get() = tokenStore.read()
+
+    fun saveToken(value: String): Boolean = tokenStore.save(value)
 
     var notificationRequested: Boolean
         get() = prefs.getBoolean(KEY_NOTIFICATION_REQUESTED, false)
@@ -93,12 +73,9 @@ class SettingsStore(context: Context) {
 
     private companion object {
         const val PREFS_NAME = "sw_helper_settings"
-        const val SECURE_PREFS_NAME = "sw_helper_secure"
-        const val SECURE_PREFS_FALLBACK = "sw_helper_secure_fallback"
         const val KEY_BASE_URL = "base_url"
         const val KEY_DURATION = "duration_seconds"
         const val KEY_DEBUG = "debug_save_artifacts"
-        const val KEY_TOKEN = "token"
         const val KEY_NOTIFICATION_REQUESTED = "notification_requested"
         const val KEY_BALL_X = "ball_x"
         const val KEY_BALL_Y = "ball_y"

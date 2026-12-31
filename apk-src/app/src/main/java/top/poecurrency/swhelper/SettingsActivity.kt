@@ -50,9 +50,21 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun populate() {
         binding.urlInput.setText(settings.baseUrl)
-        binding.tokenInput.setText(settings.token)
+        // Never show a saved token again; it is masked while typing and hidden after saving.
+        binding.tokenInput.setText("")
+        updateTokenHelper(settings.token.isNotBlank())
         binding.durationInput.setText(settings.durationSeconds.toString())
         binding.debugSwitch.isChecked = settings.debugSaveArtifacts
+    }
+
+    private fun updateTokenHelper(hasSavedToken: Boolean) {
+        binding.tokenLayout.helperText = getString(
+            if (hasSavedToken) {
+                R.string.settings_token_helper_saved
+            } else {
+                R.string.settings_token_helper
+            },
+        )
     }
 
     private fun applyInsets() {
@@ -82,15 +94,16 @@ class SettingsActivity : AppCompatActivity() {
     private fun saveSettings() {
         clearErrors()
         val baseUrl = binding.urlInput.text?.toString()?.trim().orEmpty()
-        val token = binding.tokenInput.text?.toString()?.trim().orEmpty()
+        val tokenInput = binding.tokenInput.text?.toString()?.trim().orEmpty()
         val durationText = binding.durationInput.text?.toString()?.trim().orEmpty()
+        val hasSavedToken = settings.token.isNotBlank()
 
         var valid = true
         if (!SettingsValidation.isValidBaseUrl(baseUrl)) {
             binding.urlLayout.error = getString(R.string.settings_url_invalid)
             valid = false
         }
-        if (token.isBlank()) {
+        if (tokenInput.isBlank() && !hasSavedToken) {
             binding.tokenLayout.error = getString(R.string.settings_token_missing)
             valid = false
         }
@@ -101,11 +114,16 @@ class SettingsActivity : AppCompatActivity() {
         }
         if (!valid || duration == null) return
 
+        if (tokenInput.isNotBlank() && !settings.saveToken(tokenInput)) {
+            binding.tokenLayout.error = getString(R.string.settings_token_save_failed)
+            return
+        }
         settings.baseUrl = baseUrl
-        settings.token = token
         settings.durationSeconds = duration
         settings.debugSaveArtifacts = binding.debugSwitch.isChecked
         binding.urlInput.setText(settings.baseUrl)
+        binding.tokenInput.setText("")
+        updateTokenHelper(true)
         binding.durationInput.setText(settings.durationSeconds.toString())
         hideKeyboard()
         Toast.makeText(this, R.string.settings_saved, Toast.LENGTH_SHORT).show()
@@ -114,7 +132,8 @@ class SettingsActivity : AppCompatActivity() {
     private fun testConnection() {
         clearErrors()
         val baseUrl = binding.urlInput.text?.toString()?.trim().orEmpty()
-        val token = binding.tokenInput.text?.toString()?.trim().orEmpty()
+        val tokenInput = binding.tokenInput.text?.toString()?.trim().orEmpty()
+        val token = tokenInput.ifBlank { settings.token }
 
         var valid = true
         if (!SettingsValidation.isValidBaseUrl(baseUrl)) {

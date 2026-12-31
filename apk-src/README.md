@@ -63,9 +63,9 @@ ANDROID_HOME="$HOME/android-sdk" \
    - 通知（Android 13+，必须）
    - 电池优化（建议）
 3. 进入“设置”，填写服务地址与访问 Token，先点“测试连接”确认可用。
-   - 默认地址：`https://www.poecurrency.top/swapii`
-   - Token 从服务启动日志或 `t_users` 表获取；保存到 Android Keystore 加密的 SharedPreferences 中。
-   - Token 在设置页明文显示。Android 14+ 会把含 `textPassword` 输入框的窗口整体从屏幕共享中隐藏（并弹出 “App content hidden from screen share for security”），所以这里使用普通文本输入框；敏感内容只存在本机设置页和发往 API 的请求头里。
+   - 默认地址：`https://summonerswarwiki.top:8443/swapii`
+   - Token 从服务启动日志或 `t_users` 表获取；保存为 Android Keystore 密钥加密的 AES-GCM 密文，SharedPreferences 中不写明文。
+   - Token 输入框使用密码样式（`textPassword`），保存后不回显；再次打开设置时输入框为空，留空保存表示保持原 Token 不变。Android 14+ 会因此把含密码框的窗口从屏幕共享中隐藏，这是预期的安全行为。
 4. 返回首页点“启动悬浮球”，在系统弹窗中同意屏幕捕获。
 5. 点悬浮球（橘色描边表示待取点），再点魔灵卡片。
 6. 标签出现在卡片上方，默认 10 秒后消失；可在设置中改变时长。
@@ -79,7 +79,8 @@ ANDROID_HOME="$HOME/android-sdk" \
 app/src/main/java/top/poecurrency/swhelper/
   MainActivity.kt                 # 授权引导、启动/停止、状态
   SettingsActivity.kt             # URL/Token/时长/调试设置
-  data/SettingsStore.kt           # 配置与 token 存储
+  data/SettingsStore.kt           # 配置读取与写入
+  data/TokenStore.kt              # Token 的 Keystore 加密存储与旧数据迁移
   data/SettingsValidation.kt      # 纯逻辑校验（可单测）
   overlay/BallWindow.kt           # 黑底橘色悬浮球，拖动与吸边
   overlay/TapCaptureOverlay.kt    # 全屏透明单次取点层

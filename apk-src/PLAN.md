@@ -135,7 +135,7 @@ dist/                                 # 构建产物，不提交 APK
 
 ### 3.6 API 对接
 
-- 端点：`POST {baseUrl}/api/search`，`baseUrl` 默认 `https://www.poecurrency.top/swapii`，可在设置里改；需兼容末尾斜杠。
+- 端点：`POST {baseUrl}/api/search`，`baseUrl` 默认 `https://summonerswarwiki.top:8443/swapii`，可在设置里改；需兼容末尾斜杠。
 - 请求头：`X-Auth-Token: <token>`（也支持 Bearer，但统一用前者）；`Content-Type: application/json`。
 - 请求体（示例）：
   ```json
