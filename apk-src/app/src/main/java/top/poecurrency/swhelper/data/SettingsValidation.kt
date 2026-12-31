@@ -3,7 +3,7 @@ package top.poecurrency.swhelper.data
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 object SettingsValidation {
-    const val DEFAULT_BASE_URL = "https://www.poecurrency.top/swapii"
+    const val DEFAULT_BASE_URL = "https://summonerswarwiki.top:8443/swapii"
     const val DEFAULT_DURATION_SECONDS = 10
     const val MIN_DURATION_SECONDS = 1
     const val MAX_DURATION_SECONDS = 60

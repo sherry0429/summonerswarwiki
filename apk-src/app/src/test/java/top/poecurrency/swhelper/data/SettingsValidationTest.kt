@@ -9,7 +9,7 @@ import org.junit.Test
 class SettingsValidationTest {
     @Test
     fun baseUrl_acceptsHttpAndHttpsWithOptionalPath() {
-        assertTrue(SettingsValidation.isValidBaseUrl("https://www.poecurrency.top/swapii"))
+        assertTrue(SettingsValidation.isValidBaseUrl("https://summonerswarwiki.top:8443/swapii"))
         assertTrue(SettingsValidation.isValidBaseUrl("http://192.168.1.10:7799"))
         assertTrue(SettingsValidation.isValidBaseUrl("  https://example.com/base/  "))
     }

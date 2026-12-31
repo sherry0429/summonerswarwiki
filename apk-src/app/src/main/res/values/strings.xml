@@ -36,7 +36,7 @@
 
     <string name="settings_title">设置</string>
     <string name="settings_url_label">服务地址</string>
-    <string name="settings_url_helper">例如 https://www.poecurrency.top/swapii</string>
+    <string name="settings_url_helper">例如 https://summonerswarwiki.top:8443/swapii</string>
     <string name="settings_token_label">访问 Token</string>
     <string name="settings_token_helper">来自服务启动日志或 t_users 表；保存后加密存储，页面内明文显示</string>
     <string name="settings_duration_label">标签显示时长（秒）</string>

@@ -11,7 +11,7 @@
 
 ## 如何发起一次 Web API 查询
 
-服务默认监听 `http://127.0.0.1:7799`；部署后请把下面的 `BASE_URL` 替换为实际地址，例如 `https://www.poecurrency.top/swapii`。
+服务默认监听 `http://127.0.0.1:7799`；部署后请把下面的 `BASE_URL` 替换为实际地址，例如 `https://summonerswarwiki.top:8443/swapii`。
 
 ### 1. 准备访问 Token
 
@@ -120,3 +120,12 @@ curl -sS -X POST "$BASE_URL/api/search" \
 - [SCHEMA.md](SCHEMA.md)：数据库结构与扩展设计
 - [apk-src/README.md](apk-src/README.md)：Android 悬浮识图 APK 的安装、授权与构建说明
 - [docs/](docs/)：GitHub Pages 宣传站点
+
+## 部署为开机自启服务
+
+需要 systemd 与 root 权限：
+
+```bash
+sudo ./deploy/regis_as_service      # 注册并启用开机自启，未运行时启动一次
+sudo ./deploy/remove_from_service   # 停止并移除开机自启服务
+```

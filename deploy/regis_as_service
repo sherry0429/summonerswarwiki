@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Register run.sh as a systemd service so it starts on boot.
+# Usage: sudo ./deploy/regis_as_service
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+SERVICE_NAME="summonerswarwiki"
+UNIT_PATH="/etc/systemd/system/${SERVICE_NAME}.service"
+RUN_SCRIPT="$ROOT/run.sh"
+
+if [[ "${EUID}" -ne 0 ]]; then
+    echo "请使用 root 运行（例如：sudo $0）" >&2
+    exit 1
+fi
+
+if ! command -v systemctl >/dev/null 2>&1 || [[ ! -d /run/systemd/system ]]; then
+    echo "未检测到 systemd，无法注册服务。" >&2
+    exit 1
+fi
+
+if [[ ! -x "$RUN_SCRIPT" ]]; then
+    echo "未找到可执行的 run.sh：$RUN_SCRIPT" >&2
+    exit 1
+fi
+
+cat >"$UNIT_PATH" <<EOF
+[Unit]
+Description=Summoners War Wiki Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=$ROOT
+Environment=PATH=/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=$RUN_SCRIPT
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+systemctl daemon-reload
+systemctl enable "$SERVICE_NAME"
+
+# If the service is not running yet, start it once. Never restart an already
+# running service so re-running this script does not interrupt traffic.
+if systemctl is-active --quiet "$SERVICE_NAME"; then
+    echo "服务已在运行：$SERVICE_NAME"
+else
+    systemctl start "$SERVICE_NAME"
+    echo "服务已启动：$SERVICE_NAME"
+fi
+
+echo "已注册为开机自启服务：$SERVICE_NAME"
+echo "查看状态：systemctl status $SERVICE_NAME"
+echo "查看日志：journalctl -u $SERVICE_NAME -f"

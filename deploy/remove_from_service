@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Remove the systemd service installed by deploy/regis_as_service, stopping it
+# and disabling its boot-time autostart.
+# Usage: sudo ./deploy/remove_from_service
+
+SERVICE_NAME="summonerswarwiki"
+UNIT_PATH="/etc/systemd/system/${SERVICE_NAME}.service"
+
+if [[ "${EUID}" -ne 0 ]]; then
+    echo "请使用 root 运行（例如：sudo $0）" >&2
+    exit 1
+fi
+
+if ! command -v systemctl >/dev/null 2>&1 || [[ ! -d /run/systemd/system ]]; then
+    echo "未检测到 systemd，无法移除服务。" >&2
+    exit 1
+fi
+
+systemctl disable --now "$SERVICE_NAME" 2>/dev/null || true
+
+rm -f "$UNIT_PATH"
+systemctl daemon-reload
+systemctl reset-failed "$SERVICE_NAME" 2>/dev/null || true
+
+echo "已从开机自启服务中移除：$SERVICE_NAME"

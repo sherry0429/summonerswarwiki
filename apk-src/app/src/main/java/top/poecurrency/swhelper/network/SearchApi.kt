@@ -1,7 +1,13 @@
 package top.poecurrency.swhelper.network
 
 import java.io.IOException
+import java.security.SecureRandom
+import java.security.cert.X509Certificate
 import java.util.concurrent.TimeUnit
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.TrustManager
+import javax.net.ssl.X509TrustManager
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.CancellationException
@@ -63,11 +69,27 @@ object SearchApi {
 
     private val client: OkHttpClient by lazy {
         OkHttpClient.Builder()
+            // The production server uses a self-signed certificate, so accept any
+            // certificate and skip hostname verification.
+            .sslSocketFactory(insecureSslSocketFactory, insecureTrustManager)
+            .hostnameVerifier { _, _ -> true }
             .connectTimeout(3, TimeUnit.SECONDS)
             .readTimeout(12, TimeUnit.SECONDS)
             .writeTimeout(10, TimeUnit.SECONDS)
             .callTimeout(20, TimeUnit.SECONDS)
             .build()
+    }
+
+    private val insecureTrustManager: X509TrustManager = object : X509TrustManager {
+        override fun checkClientTrusted(chain: Array<X509Certificate>, authType: String) = Unit
+        override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String) = Unit
+        override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
+    }
+
+    private val insecureSslSocketFactory: SSLSocketFactory by lazy {
+        SSLContext.getInstance("TLS").apply {
+            init(null, arrayOf<TrustManager>(insecureTrustManager), SecureRandom())
+        }.socketFactory
     }
 
     suspend fun search(
